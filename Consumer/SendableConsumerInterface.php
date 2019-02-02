@@ -24,7 +24,7 @@ interface SendableConsumerInterface extends ConsumerInterface
     /**
      * @param array $data
      *
-     * @return MessageInterface
+     * @return MessageInterface[]
      */
     public function parse(array $data);
 
