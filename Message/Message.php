@@ -208,6 +208,17 @@ class Message implements MessageInterface
             return null;
         }
 
+        if ('set_' === substr($name, 0, 4)) {
+            $key = substr($method, 3);
+
+            if ($this->has($realKey = Inflector::tableize($key))) {
+                return $this->set($realKey, $arguments[0]);
+            }
+
+            $realKey = Inflector::camelize($key);
+            return $this->set($realKey, $arguments[0]);
+        }
+
         throw new UnsupportedOperationException('Bad method call', 1);
     }
 }
