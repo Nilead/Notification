@@ -32,8 +32,9 @@ interface SendableConsumerInterface extends ConsumerInterface
      * Get unique name of the consumer
      * @param MessageInterface $message
      * @param array $configurations
+     * @param bool $allowDuplicated
      *
      * @return boolean
      */
-    public function send(MessageInterface $message, array $configurations = []);
+    public function send(MessageInterface $message, array $configurations = [], bool $allowDuplicated = true);
 }
