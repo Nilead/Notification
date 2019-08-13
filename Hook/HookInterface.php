@@ -13,6 +13,11 @@
 
 namespace Nilead\Notification\Hook;
 
+/**
+ * Interface HookInterface
+ *
+ * @package Nilead\Notification\Hook
+ */
 interface HookInterface
 {
     /**
