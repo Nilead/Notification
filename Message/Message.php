@@ -12,7 +12,7 @@
 
 namespace Nilead\Notification\Message;
 
-use Doctrine\Common\Inflector\Inflector;
+use Doctrine\Inflector\Inflector;
 use Nilead\Exception\Runtime\Common\UnsupportedOperationException;
 
 class Message implements MessageInterface
