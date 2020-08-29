@@ -13,6 +13,7 @@
 namespace Nilead\Notification\Message;
 
 use Doctrine\Inflector\Inflector;
+use Doctrine\Inflector\InflectorFactory;
 use Nilead\Exception\Runtime\Common\UnsupportedOperationException;
 
 class Message implements MessageInterface
@@ -46,6 +47,17 @@ class Message implements MessageInterface
      * @var bool
      */
     protected $queue = true;
+
+    /**
+     * @var Inflector
+     */
+    protected $inflector;
+
+    public function __construct()
+    {
+        $this->inflector = InflectorFactory::create()->build();
+
+    }
 
     /**
      * {@inheritdoc}
@@ -192,16 +204,16 @@ class Message implements MessageInterface
      */
     public function __call($method, $arguments)
     {
-        $name = Inflector::tableize($method);
+        $name = $this->inflector->tableize($method);
 
         if ('get_' === substr($name, 0, 4)) {
             $key = substr($method, 3);
 
-            if ($this->has($realKey = Inflector::camelize($key))) {
+            if ($this->has($realKey = $this->inflector->camelize($key))) {
                 return $this->get($realKey);
             }
 
-            if ($this->has($realKey = Inflector::tableize($key))) {
+            if ($this->has($realKey = $this->inflector->tableize($key))) {
                 return $this->get($realKey);
             }
 
@@ -211,11 +223,11 @@ class Message implements MessageInterface
         if ('set_' === substr($name, 0, 4)) {
             $key = substr($method, 3);
 
-            if ($this->has($realKey = Inflector::tableize($key))) {
+            if ($this->has($realKey = $this->inflector->tableize($key))) {
                 return $this->set($realKey, $arguments[0]);
             }
 
-            $realKey = Inflector::camelize($key);
+            $realKey = $this->inflector->camelize($key);
             return $this->set($realKey, $arguments[0]);
         }
 
