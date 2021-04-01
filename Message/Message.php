@@ -201,7 +201,7 @@ class Message implements MessageInterface
         if (0 === strpos($name, 'get_')) {
             $key = substr($method, 3);
 
-            if ($this->has($realKey = StringUtility::camelize($key))) {
+            if ($this->has($realKey = StringUtility::toCamelCase($key))) {
                 return $this->get($realKey);
             }
 
@@ -219,7 +219,7 @@ class Message implements MessageInterface
                 return $this->set($realKey, $arguments[0]);
             }
 
-            $realKey = StringUtility::camelize($key);
+            $realKey = StringUtility::toCamelCase($key);
             return $this->set($realKey, $arguments[0]);
         }
 
