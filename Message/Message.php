@@ -12,9 +12,13 @@
 
 namespace Nilead\Notification\Message;
 
-use Doctrine\Inflector\Inflector;
+use Nilead\Utility\StringUtility;
 use Nilead\Exception\Runtime\Common\UnsupportedOperationException;
 
+/**
+ * Class Message
+ * @package Nilead\Notification\Message
+ */
 class Message implements MessageInterface
 {
     /**
@@ -124,7 +128,7 @@ class Message implements MessageInterface
      */
     public function has($key)
     {
-        return array_key_exists($key, $this->data);
+        return \array_key_exists($key, $this->data);
     }
 
     /**
@@ -132,7 +136,7 @@ class Message implements MessageInterface
      */
     public function get($key, $default = null)
     {
-        return array_key_exists($key, $this->data) ? $this->data[$key] : $default;
+        return \array_key_exists($key, $this->data) ? $this->data[$key] : $default;
     }
 
     /**
@@ -192,30 +196,30 @@ class Message implements MessageInterface
      */
     public function __call($method, $arguments)
     {
-        $name = Inflector::tableize($method);
+        $name = StringUtility::tableize($method);
 
-        if ('get_' === substr($name, 0, 4)) {
+        if (0 === strpos($name, 'get_')) {
             $key = substr($method, 3);
 
-            if ($this->has($realKey = Inflector::camelize($key))) {
+            if ($this->has($realKey = StringUtility::camelize($key))) {
                 return $this->get($realKey);
             }
 
-            if ($this->has($realKey = Inflector::tableize($key))) {
+            if ($this->has($realKey = StringUtility::tableize($key))) {
                 return $this->get($realKey);
             }
 
             return null;
         }
 
-        if ('set_' === substr($name, 0, 4)) {
+        if (0 === strpos($name, 'set_')) {
             $key = substr($method, 3);
 
-            if ($this->has($realKey = Inflector::tableize($key))) {
+            if ($this->has($realKey = StringUtility::tableize($key))) {
                 return $this->set($realKey, $arguments[0]);
             }
 
-            $realKey = Inflector::camelize($key);
+            $realKey = StringUtility::camelize($key);
             return $this->set($realKey, $arguments[0]);
         }
 

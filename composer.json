@@ -6,9 +6,9 @@
     ],
     "license": "MIT",
     "require": {
-        "php": ">=5.5",
-        "symfony/event-dispatcher": "4.x",
-        "doctrine/inflector": "@stable"
+        "php": ">=7.0",
+        "nilead/command": "dev-master",
+        "symfony/event-dispatcher": "4.x"
     },
     "autoload": {
         "psr-4": { "Nilead\\Notification\\": "" }
