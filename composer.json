@@ -8,7 +8,7 @@
     "require": {
         "php": ">=7.0",
         "nilead/utility": "dev-master",
-        "symfony/event-dispatcher": "^4.3"
+        "symfony/event-dispatcher": "5.x"
     },
     "autoload": {
         "psr-4": { "Nilead\\Notification\\": "" }
