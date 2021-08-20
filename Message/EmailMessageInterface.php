@@ -134,6 +134,17 @@ interface EmailMessageInterface extends MessageInterface
     public function getBody();
 
     /**
+     * @return mixed
+     */
+    public function getBodyFile();
+
+    /**
+     * @param array $bodyFile
+     * @return mixed
+     */
+    public function setBodyFile(array $bodyFile);
+
+    /**
      * @param string $bodyHtml
      *
      * @return self
@@ -146,6 +157,17 @@ interface EmailMessageInterface extends MessageInterface
      * @return string
      */
     public function getBodyHtml();
+
+    /**
+     * @return array
+     */
+    public function getBodyHtmlFile();
+
+    /**
+     * @param array $bodyHtmlFile
+     * @return mixed
+     */
+    public function setBodyHtmlFile(array $bodyHtmlFile);
 
     /**
      * @param array $data

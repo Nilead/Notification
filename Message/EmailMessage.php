@@ -130,6 +130,24 @@ class EmailMessage extends Message implements EmailMessageInterface
     /**
      * {@inheritdoc}
      */
+    public function getBodyFile()
+    {
+        return $this->get('bodyFile');
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function setBodyFile(array $bodyFile)
+    {
+        $this->set('bodyFile', $bodyFile);
+
+        return $this;
+    }
+
+    /**
+     * {@inheritdoc}
+     */
     public function getBodyHtml()
     {
         return $this->get('bodyHtml');
@@ -141,6 +159,24 @@ class EmailMessage extends Message implements EmailMessageInterface
     public function setBodyHtml($bodyHtml)
     {
         $this->set('bodyHtml', $bodyHtml);
+
+        return $this;
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function getBodyHtmlFile()
+    {
+        return $this->get('bodyHtmlFile');
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function setBodyHtmlFile(array $bodyHtmlFile)
+    {
+        $this->set('bodyHtmlFile', $bodyHtmlFile);
 
         return $this;
     }
