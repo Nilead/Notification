@@ -60,6 +60,20 @@ interface MessageInterface
     public function setMetadata(array $metadata);
 
     /**
+     * @param string $key
+     * @return mixed
+     */
+    public function getMetadatum(string $key);
+
+    /**
+     * @param string $key
+     * @param mixed $value
+     *
+     * @return self
+     */
+    public function setMetadatum(string $key, $value);
+
+    /**
      * Get the current level of data
      *
      * @return string

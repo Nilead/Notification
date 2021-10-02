@@ -108,6 +108,24 @@ class Message implements MessageInterface
     /**
      * {@inheritdoc}
      */
+    public function getMetadatum(string $key, $default = null)
+    {
+        return $this->metadata[$key] ?? null;
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function setMetadatum(string $key, $value)
+    {
+        $this->metadata[$key] = $value;
+
+        return $this;
+    }
+
+    /**
+     * {@inheritdoc}
+     */
     public function getCurrent()
     {
         return $this->current;
