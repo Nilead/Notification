@@ -13,6 +13,7 @@
 namespace Nilead\Notification\Consumer;
 
 use Nilead\Notification\Message\MessageInterface;
+use Nilead\NotificationComponent\Model\NotificationInterface;
 
 /**
  * A consumer is a program that mostly waits to receive messages and send them
@@ -34,7 +35,7 @@ interface SendableConsumerInterface extends ConsumerInterface
      * @param array $configurations
      * @param bool $allowDuplicated
      *
-     * @return boolean
+     * @return boolean|NotificationInterface
      */
     public function send(MessageInterface $message, array $configurations = [], bool $allowDuplicated = true);
 }
