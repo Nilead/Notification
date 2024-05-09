@@ -145,11 +145,11 @@ interface EmailMessageInterface extends MessageInterface
     public function setBodyFile(array $bodyFile);
 
     /**
-     * @param string $bodyHtml
+     * @param string|null $bodyHtml
      *
      * @return self
      */
-    public function setBodyHtml($bodyHtml);
+    public function setBodyHtml(?string $bodyHtml);
 
     /**
      * Gets the message body (html)

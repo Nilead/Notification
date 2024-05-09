@@ -112,7 +112,7 @@ class EmailMessage extends Message implements EmailMessageInterface
     /**
      * {@inheritdoc}
      */
-    public function getBody()
+    public function getBody(): ?string
     {
         return $this->get('body');
     }
@@ -120,7 +120,7 @@ class EmailMessage extends Message implements EmailMessageInterface
     /**
      * {@inheritdoc}
      */
-    public function setBody($body)
+    public function setBody(?string $body)
     {
         $this->set('body', $body);
 
@@ -148,7 +148,7 @@ class EmailMessage extends Message implements EmailMessageInterface
     /**
      * {@inheritdoc}
      */
-    public function getBodyHtml()
+    public function getBodyHtml(): ?string
     {
         return $this->get('bodyHtml');
     }
@@ -156,7 +156,7 @@ class EmailMessage extends Message implements EmailMessageInterface
     /**
      * {@inheritdoc}
      */
-    public function setBodyHtml($bodyHtml)
+    public function setBodyHtml(?string $bodyHtml)
     {
         $this->set('bodyHtml', $bodyHtml);
 
