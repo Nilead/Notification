@@ -156,7 +156,7 @@ class EmailMessage extends Message implements EmailMessageInterface
     /**
      * {@inheritdoc}
      */
-    public function setBodyHtml($bodyHtml)
+    public function setBodyHtml(?string $bodyHtml)
     {
         $this->set('bodyHtml', $bodyHtml);
 
