@@ -120,18 +120,18 @@ interface EmailMessageInterface extends MessageInterface
     public function getSubject();
 
     /**
-     * @param string $body
+     * @param string|null $body
      *
      * @return self
      */
-    public function setBody($body);
+    public function setBody(?string $body);
 
     /**
      * Gets the message body
      *
      * @return string
      */
-    public function getBody();
+    public function getBody(): ?string;
 
     /**
      * @return mixed
@@ -156,7 +156,7 @@ interface EmailMessageInterface extends MessageInterface
      *
      * @return string
      */
-    public function getBodyHtml();
+    public function getBodyHtml(): ?string;
 
     /**
      * @return array
