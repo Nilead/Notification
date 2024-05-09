@@ -129,7 +129,7 @@ interface EmailMessageInterface extends MessageInterface
     /**
      * Gets the message body
      *
-     * @return string
+     * @return string|null
      */
     public function getBody(): ?string;
 
@@ -154,7 +154,7 @@ interface EmailMessageInterface extends MessageInterface
     /**
      * Gets the message body (html)
      *
-     * @return string
+     * @return string|null
      */
     public function getBodyHtml(): ?string;
 
