@@ -24,7 +24,7 @@ interface EmailMessageInterface extends MessageInterface
      *
      * @return integer
      */
-    public function getId();
+    public function getId(): int;
 
     /**
      * Sets the message identifier.
