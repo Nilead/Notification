@@ -20,17 +20,17 @@ class SmsMessage extends Message implements SmsMessageInterface
     /**
      * @var string
      */
-    protected $from;
+    protected string $from;
 
     /**
      * @var string
      */
-    protected $to;
+    protected string $to;
 
     /**
      * @var string
      */
-    protected $body;
+    protected string $body;
 
     /**
      * {@inheritdoc}

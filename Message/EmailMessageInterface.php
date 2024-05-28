@@ -15,7 +15,7 @@ namespace Nilead\Notification\Message;
 /**
  * Message interface
  *
- * A sample message interfce for email notification
+ * A sample message interface for email notification
  */
 interface EmailMessageInterface extends MessageInterface
 {

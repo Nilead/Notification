@@ -22,18 +22,18 @@ interface MessageInterface
     /**
      * Gets the message identifier.
      *
-     * @return integer
+     * @return int|null
      */
-    public function getId(): int;
+    public function getId(): ?int;
 
     /**
      * Sets the message identifier.
      *
-     * @param integer $id Message identifier
+     * @param int|null $id Message identifier
      *
      * @return self
      */
-    public function setId($id);
+    public function setId(?int $id): self;
 
     /**
      * @param array $data

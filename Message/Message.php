@@ -22,9 +22,9 @@ use Nilead\Exception\Runtime\Common\UnsupportedOperationException;
 class Message implements MessageInterface
 {
     /**
-     * @var int
+     * @var int|null
      */
-    protected $id;
+    protected ?int $id = null;
 
     /**
      * @var array
@@ -54,7 +54,7 @@ class Message implements MessageInterface
     /**
      * {@inheritdoc}
      */
-    public function setId($id)
+    public function setId(?int $id): MessageInterface
     {
         $this->id = $id;
 
@@ -64,7 +64,7 @@ class Message implements MessageInterface
     /**
      * {@inheritdoc}
      */
-    public function getId(): int
+    public function getId(): ?int
     {
         return $this->id;
     }
