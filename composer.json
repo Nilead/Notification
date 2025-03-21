@@ -6,7 +6,7 @@
     ],
     "license": "MIT",
     "require": {
-        "php": ">=7.0",
+        "php": ">=8.0",
         "nilead/utility": "dev-master",
         "symfony/event-dispatcher": "~6.0"
     },
