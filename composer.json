@@ -11,7 +11,7 @@
     "require": {
         "php": ">=8.2",
         "nilead/utility": "dev-master",
-        "symfony/event-dispatcher": "~6.0"
+        "symfony/event-dispatcher": "~7.0"
     },
     "autoload": {
         "psr-4": {
